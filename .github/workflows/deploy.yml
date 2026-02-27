@@ -24,4 +24,4 @@ jobs:
           folder: .
           clean: true
           token: ${{ secrets.GITHUB_TOKEN }}
-        uses: actions/upload-pages-artifact@v1
+      
