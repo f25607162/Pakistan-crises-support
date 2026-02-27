@@ -1,0 +1,177 @@
+ALGORITHM: PAKISTAN CRISIS SUPPORT WEBSITE (FULL DETAILED)
+
+OVERVIEW
+This website serves as a Pakistan-only crisis support and preparedness portal. It integrates a guided crisis assistant, a live weather dashboard for Pakistani cities, a disaster history timeline, comprehensive safety precautions, and a centralized emergency contact directory. The presentation layer is uniform across pages through shared branding, navigation, and scroll-based reveal animations that enhance readability without altering content.
+
+HOW IT WORKS (HIGH-LEVEL)
+1. The user opens any page (Dashboard or subpage), and the site loads shared styles, assets, header, and navigation.
+2. The page content renders, then animations.js applies reveal effects using IntersectionObserver when available.
+3. Interactive modules operate as follows:
+    - Weather page: retrieves current conditions via public weather and geocoding APIs, then computes safety advisories based on thresholds for temperature, wind, and rainfall.
+    - Crisis Guide page: runs a local, rule-based decision system that asks clarifying questions, recognizes topics and locations, and returns Pakistan-specific guidance and emergency contacts.
+4. Informational modules operate as follows:
+    - About, Contacts, and Safety pages present structured reference content without dynamic logic.
+    - Disaster Log page programmatically renders a timeline from an in-page data list.
+5. Navigation remains available at all times, enabling users to move between modules while preserving the site’s consistent layout.
+
+0. START
+   0.1 Load HTML for the requested page (Dashboard or a subpage).
+   0.2 Load shared CSS from css/styles.css.
+   0.3 Load shared assets (logo, fonts if any) referenced by the page.
+   0.4 Render header with brand and page-specific CTA (Back to Dashboard or Open Guide).
+   0.5 Render site navigation with links to all pages.
+
+1. SHARED VISUAL BEHAVIOR (ALL PAGES)
+   1.1 On DOMContentLoaded, run animations.js.
+   1.2 Collect elements that match selectors:
+       - .hero, .hero-panel, .card, .weather-card, .chat-panel, .chat-window
+       - .table, .notice, .page h2, .page p, .tag
+   1.3 Add class "reveal" to each collected element.
+   1.4 If IntersectionObserver is NOT supported:
+       - Add class "in-view" to all collected elements and STOP.
+   1.5 Else, create IntersectionObserver with threshold 0.12 and rootMargin 0px 0px -10% 0px.
+   1.6 Observe each collected element.
+   1.7 On intersection, add class "in-view" and unobserve that element.
+
+2. DASHBOARD PAGE (index.html)
+   2.1 Render hero section with Pakistan-only badge, main value proposition, and CTA buttons:
+       - Open Guide (links to pages/chat.html)
+       - View Contacts (links to pages/contacts.html)
+   2.2 Render Quick Actions panel:
+       - Remind users to report emergency via contacts page
+       - Check weather alerts
+       - Read disaster summaries
+       - Show disclaimer (informational only)
+   2.3 Render feature cards linking to:
+       - Crisis Guide (chat.html)
+       - Weather (weather.html)
+       - Emergency Contacts (contacts.html)
+       - Safety Precautions (safety.html)
+       - Disaster Log (disasters.html)
+
+3. ABOUT PAGE (pages/about.html)
+   3.1 Present how the website works (Pakistan-only crisis hub).
+   3.2 Provide a summary of modules:
+       - Crisis Guide (AI helper)
+       - Weather Monitoring (API driven)
+       - Emergency Numbers (directory)
+       - Disaster Log (timeline)
+   3.3 Show disclaimer that it does not replace official alerts.
+
+4. CONTACTS PAGE (pages/contacts.html)
+   4.1 Render emergency contacts table with service, number, coverage, and notes.
+   4.2 Include national services such as police, rescue, fire, ambulances, motorway police, railway helpline, NDMA.
+   4.3 Show reminder note to keep phones charged and follow official instructions.
+
+5. DISASTER LOG PAGE (pages/disasters.html + js/disasters.js)
+   5.1 On page load, create a container with id "disasterList".
+   5.2 disasters.js executes immediately:
+       - Define an array of disaster objects with:
+         year, title, type, regions, impact, lesson
+       - Call renderDisasters()
+   5.3 renderDisasters():
+       - If disasterList element missing, return.
+       - Clear existing HTML.
+       - For each disaster item:
+         a) Create article.card element
+         b) Populate with title, tags, impact, preparedness note
+         c) Append card to disasterList
+
+6. SAFETY PRECAUTIONS PAGE (pages/safety.html)
+   6.1 Render long-form safety checklists grouped by hazard:
+       - Earthquake
+       - Flood
+       - Heatwave
+       - Storm/Cyclone
+       - Fire
+       - Gas leak prevention
+       - Health emergency prevention
+       - Road safety
+       - Electrical safety
+       - Landslide safety
+       - General emergency preparedness
+   6.2 Each hazard includes before/during/after steps or prevention steps.
+   6.3 Page is static content (no interactive JS beyond animations).
+
+7. WEATHER PAGE (pages/weather.html + js/weather.js)
+   7.1 Render city selection dropdown for predefined Pakistan cities.
+   7.2 Render manual search input for Pakistan-only city lookup.
+   7.3 Render weather cards for:
+       - Current conditions (temperature, wind)
+       - Rainfall (last hour)
+       - Advisory (safety note)
+   7.4 On "Get Weather" button click:
+       - Read selected city key from dropdown
+       - Map to lat/lon from local cities object
+       - Call fetchWeatherByCoords(name, lat, lon)
+   7.5 On search button click or Enter in search input:
+       - Call geocoding API restricted to country=PK
+       - If no result, show error
+       - Else call fetchWeatherByCoords(name, lat, lon)
+   7.6 fetchWeatherByCoords:
+       - Set loading state ("Loading...")
+       - Fetch open-meteo API current temperature, wind, precipitation
+       - On success:
+         a) Update temp, wind, rain text
+         b) Build advisory based on thresholds:
+            - temp >= 40: heat risk
+            - temp <= 5: cold risk
+            - wind >= 35: strong winds
+            - rain >= 10: heavy rain
+         c) If none, show stable conditions note
+       - On failure: set "Unavailable" and error message
+
+8. CRISIS GUIDE PAGE (pages/chat.html + js/app.js)
+   8.1 Initialize UI:
+       - Chat window with welcome message
+       - Status indicator (connecting/online/offline)
+       - Input field and send button
+   8.2 Chat configuration:
+       - offlineOnly = true (local rule-based mode)
+       - conciseMode = true (short responses)
+       - API URLs exist but offline mode short-circuits network
+   8.3 Health check:
+       - If offlineOnly, set status to "Local mode"
+       - Else call /health and set Online/Offline
+   8.4 Message handling flow:
+       - Add user message to window
+       - Compute reply by getReply(userText)
+       - Add bot reply to window
+   8.5 Location detection utilities:
+       - cityProfiles list includes city aliases and province keys
+       - detectLocation() returns city profile and/or province key
+       - getLocationContacts() returns formatted local emergency contacts
+   8.6 Topic knowledge base:
+       - responses array for main topics:
+         earthquake, flood, health, fire, gas, accident
+       - Each topic defines keywords, questions, and scenario messages
+       - Extra info handler provides deeper tips
+   8.7 getReply decision order:
+       a) If numeric estimate requested -> refuse and offer explanation
+       b) If menu/options requested -> show topic list
+       c) If acknowledgement -> reset state and reply politely
+       d) If fire-prevention keyword -> return targeted prevention steps
+       e) If awaitingLocation -> return contacts for provided location
+       f) If active conversation -> handleConversation()
+       g) If message includes location -> store for future contacts
+       h) If matches a topic keyword:
+          - Set lastTopic
+          - If conciseMode -> provide immediate scenario-specific advice
+          - Else start Q&A flow
+       i) If matches general guide -> return guide reply
+       j) If follow-up or extra info requested -> return follow-up
+       k) Else -> show general help prompt
+   8.8 Conversation handler:
+       - Tracks topic, step, scenario info, and optional people count
+       - Asks configured questions in order
+       - After all answers, routes to per-topic handler
+   8.9 Emergency contact output:
+       - Province-specific contacts for Punjab, Sindh, KPK, Balochistan, Islamabad, AJK
+       - Default to nationwide contacts if province unknown
+
+9. FOOTER (ALL PAGES)
+   9.1 Show site tagline and reminder that the guidance is informational.
+
+10. END
+   10.1 User may navigate to any page at any time using the shared nav.
+   10.2 Interactive behavior only triggers on weather and chat pages.

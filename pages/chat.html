@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Crisis Helper - Pakistan Crisis support</title>
+   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="chat">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">PK</div>
+        <div>
+          <h1>Pakistan Crisis support</h1>
+          <p>AI support for Pakistan emergencies and daily issues</p>
+        </div>
+      </div>
+      <a class="cta" href="../index.html">Back to Dashboard</a>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="container nav-grid">
+      <a href="../index.html">Dashboard</a>
+      <a href="chat.html" class="active">AI Chatbot</a>
+      <a href="weather.html">Weather</a>
+      <a href="contacts.html">Emergency Contacts</a>
+      <a href="disasters.html">Disaster Log 2000–Now</a>
+      <a href="safety.html">Safety Precautions</a>
+      <a href="about.html">How This Works</a>
+    </div>
+  </nav>
+
+  <main class="container page">
+    <h2>AI Crisis Helper (Pakistan Only)</h2>
+    <p>I'll ask questions about your situation and provide specific solutions tailored to your scenario.</p>
+
+    <section class="chat-layout">
+      <aside class="chat-panel">
+        <h3>How It Works</h3>
+        <p><strong>1. Tell me your problem</strong><br>Mention what you need help with (earthquake, flood, health, fire, etc.)</p>
+        
+        <p><strong>2. Answer my questions</strong><br>I'll ask about your specific situation</p>
+        
+        <p><strong>3. Get targeted help</strong><br>Receive guidance specific to your scenario + emergency contacts</p>
+        
+        <h3>Example Topics</h3>
+        <ul>
+          <li>Earthquake safety</li>
+          <li>Flood emergency</li>
+          <li>Health issues (dengue, food poisoning)</li>
+          <li>Gas leak response</li>
+          <li>Fire emergency</li>
+          <li>Road accidents</li>
+        </ul>
+        <div class="notice">
+          In immediate danger, call local emergency services listed on the contacts page.
+        </div>
+      </aside>
+
+      <div class="chat-container">
+        <div class="chat-status connecting" id="chatStatus">
+          <span class="status-dot"></span>
+          <span id="statusText">Connecting...</span>
+        </div>
+        <div class="chat-window" id="chatWindow">
+          <div class="message bot">Assalam-o-Alaikum! I am your Pakistan Crisis Helper. 
+
+I'll ask you questions to understand your specific situation, then provide targeted guidance.
+
+What do you need help with?</div>
+        </div>
+        
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="Type your question here..." />
+          <button id="sendBtn">Send</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Pakistan Crisis support • Informational guidance only</span>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>

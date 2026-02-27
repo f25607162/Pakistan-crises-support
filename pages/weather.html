@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather - Pakistan Crisis support</title>
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+</head>
+<body class="weather">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark">PK</div>
+        <div>
+          <h1>Pakistan Crisis support</h1>
+          <p>Live weather for Pakistani cities</p>
+        </div>
+      </div>
+      <a class="cta" href="../index.html">Back to Dashboard</a>
+    </div>
+  </header>
+
+  <nav class="site-nav">
+    <div class="container nav-grid">
+      <a href="../index.html">Dashboard</a>
+      <a href="chat.html">Crisis Guide</a>
+      <a href="weather.html" class="active">Weather</a>
+      <a href="contacts.html">Emergency Contacts</a>
+      <a href="disasters.html">Disaster Log 2000–Now</a>
+      <a href="safety.html">Safety Precautions</a>
+      <a href="about.html">How This Works</a>
+    </div>
+  </nav>
+
+  <main class="container page">
+    <h2>Weather Dashboard</h2>
+    <p>Select a Pakistani city to view temperature, wind, and rainfall indicators.</p>
+
+    <div class="card" style="margin-bottom:16px;">
+      <label for="citySelect"><strong>Choose City</strong></label>
+      <select id="citySelect" style="margin-left:12px; padding:8px 10px; border-radius:8px; border:1px solid var(--border);">
+        <option value="karachi">Karachi</option>
+        <option value="lahore">Lahore</option>
+        <option value="islamabad">Islamabad</option>
+        <option value="murree">Murree (near Islamabad)</option>
+        <option value="damankoh">Daman-e-Koh (Islamabad)</option>
+        <option value="rawalpindi">Rawalpindi</option>
+        <option value="peshawar">Peshawar</option>
+        <option value="quetta">Quetta</option>
+        <option value="multan">Multan</option>
+        <option value="faisalabad">Faisalabad</option>
+        <option value="sialkot">Sialkot</option>
+        <option value="gujranwala">Gujranwala</option>
+        <option value="sukkur">Sukkur</option>
+        <option value="hyderabad">Hyderabad</option>
+        <option value="abbottabad">Abbottabad</option>
+        <option value="swat">Swat</option>
+        <option value="nathiagali">Nathia Gali</option>
+        <option value="gilgit">Gilgit</option>
+        <option value="skardu">Skardu</option>
+        <option value="chitral">Chitral</option>
+        <option value="bahawalpur">Bahawalpur</option>
+        <option value="sahiwal">Sahiwal</option>
+      </select>
+      <button id="fetchWeather" class="button primary" style="margin-left:12px;">Get Weather</button>
+      <button id="detectLocation" class="button ghost" style="margin-left:12px;">Use My Location</button>
+      <p id="locationStatus" style="margin-top:10px; color:var(--muted);">Allow location access to get exact weather for your coordinates.</p>
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <label for="citySearch"><strong>Search City (Pakistan)</strong></label>
+        <input id="citySearch" type="text" placeholder="Type city name..." style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); min-width:240px;" />
+        <button id="searchWeather" class="button ghost">Search</button>
+      </div>
+    </div>
+
+    <section class="weather-grid" id="weatherGrid">
+      <div class="weather-card">
+        <h3>Current Conditions</h3>
+        <p class="tag">Temperature</p>
+        <p id="tempValue">--</p>
+        <p class="tag">Wind</p>
+        <p id="windValue">--</p>
+      </div>
+      <div class="weather-card">
+        <h3>Rainfall (Last Hour)</h3>
+        <p id="rainValue">--</p>
+      </div>
+      <div class="weather-card">
+        <h3>Advisory</h3>
+        <p id="advisoryText">Select a city to receive a safety note.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px;">
+      <h3>Pick a Location on the Map</h3>
+      <p>Click anywhere on the map to choose coordinates and get the exact weather for that point.</p>
+      <div id="weatherMap" style="height:360px; border-radius:14px; border:1px solid var(--border);"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Pakistan Crisis support • Weather data via public API</span>
+    </div>
+  </footer>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="../js/weather.js"></script>
+  <script src="../js/animations.js"></script>
+</body>
+</html>
