@@ -10,7 +10,7 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
-		}
+		},
 		{
 			"label": "Start Python server",
 			"type": "shell",
